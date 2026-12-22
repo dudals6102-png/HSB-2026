@@ -766,7 +766,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 })();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>2026년 시무식 업무 성과 발표 v1.3 — 화신 기술연구소</title>
+<title>2026년 시무식 업무 성과 발표 v1.4 — 화신 기술연구소</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
 <style>
@@ -859,9 +859,11 @@ p, li, td, th, .body-copy, .card-desc, span, div {
 
 /* Fullscreen Viewport Shell */
 #viewport {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: var(--color-canvas);
   display: flex;
   align-items: center;
@@ -874,6 +876,9 @@ p, li, td, th, .body-copy, .card-desc, span, div {
   position: relative;
   width: var(--stage-w);
   height: var(--stage-h);
+  min-width: var(--stage-w);
+  min-height: var(--stage-h);
+  flex: 0 0 auto;
   transform-origin: center center;
   background: var(--color-canvas);
   overflow: hidden;
@@ -1786,7 +1791,7 @@ body.editing .tilt-card::after {
   color: var(--color-on-dark);
 }
 
-/* Mobile & Touch Optimizations (v1.3) */
+/* Mobile & Touch Optimizations (v1.4) */
 html, body {
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
@@ -1866,6 +1871,45 @@ html, body {
     display: none;
   }
 }
+@media (max-height: 540px) {
+  #nav-bar {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    padding: 4px 8px;
+    gap: 8px;
+    background: rgba(13, 13, 13, 0.9);
+  }
+  .nav-circle, .nav-fs {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .nav-circle svg, .nav-fs svg {
+    width: 14px;
+    height: 14px;
+  }
+  #page-indicator {
+    min-width: 44px;
+    font-size: 10px;
+  }
+  #dot-nav {
+    gap: 3px;
+  }
+  .dot {
+    width: 7px;
+    height: 3px;
+  }
+  .dot.active {
+    width: 14px;
+  }
+  #edit-toolbar {
+    top: max(6px, env(safe-area-inset-top));
+    right: 8px;
+  }
+  .edit-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1879,7 +1923,7 @@ html, body {
 <div id="toast"></div>
 
 <div id="viewport">
-  <div id="deck-stage" style="transform: scale(0.721875);">
+  <div id="deck-stage" style="transform: translateY(-28px) scale(0.721875);">
 
     <!-- ==================== SLIDE 1: COVER ==================== -->
     <section class="slide full-bleed active" data-slide="1">
@@ -1924,7 +1968,7 @@ html, body {
             <span class="chart-unit editable">단위: 억 원</span>
           </div>
           <div class="chart-container" style="height:290px;">
-            <canvas id="chart-5yr" width="680" height="290" style="display: block; box-sizing: border-box; height: 290px; width: 680px;"></canvas>
+            <canvas id="chart-5yr"></canvas>
           </div>
         </div>
 
@@ -2033,7 +2077,7 @@ html, body {
             <span class="chart-unit editable">단위: 억 원</span>
           </div>
           <div class="chart-container" style="height:310px;">
-            <canvas id="chart-2026-bar" width="606" height="310" style="display: block; box-sizing: border-box; height: 310px; width: 606px;"></canvas>
+            <canvas id="chart-2026-bar"></canvas>
           </div>
         </div>
 
@@ -2043,7 +2087,7 @@ html, body {
             <span class="chart-unit editable">금액 기준</span>
           </div>
           <div class="chart-container" style="height:200px;">
-            <canvas id="chart-2026-donut" width="457" height="200" style="display: block; box-sizing: border-box; height: 200px; width: 457px;"></canvas>
+            <canvas id="chart-2026-donut"></canvas>
           </div>
           <table class="data-table" style="margin-top:8px;">
             <thead>
@@ -2731,7 +2775,7 @@ html, body {
 
 <!-- Bottom Navigation Bar -->
 <nav id="nav-bar" aria-label="슬라이드 이동">
-  <button id="btn-prev" class="nav-circle" type="button" title="이전 슬라이드" aria-label="이전 슬라이드">
+  <button id="btn-prev" class="nav-circle" type="button" title="이전 슬라이드" aria-label="이전 슬라이드" disabled="">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
   <div id="dot-nav"><button type="button" class="dot active" aria-label="1페이지로 이동"></button><button type="button" class="dot" aria-label="2페이지로 이동"></button><button type="button" class="dot" aria-label="3페이지로 이동"></button><button type="button" class="dot" aria-label="4페이지로 이동"></button><button type="button" class="dot" aria-label="5페이지로 이동"></button><button type="button" class="dot" aria-label="6페이지로 이동"></button><button type="button" class="dot" aria-label="7페이지로 이동"></button><button type="button" class="dot" aria-label="8페이지로 이동"></button><button type="button" class="dot" aria-label="9페이지로 이동"></button><button type="button" class="dot" aria-label="10페이지로 이동"></button></div>
@@ -2775,18 +2819,31 @@ html, body {
     toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  /* Responsive 16:9 Stage Scaler */
+  /* Responsive 16:9 Stage Scaler (v1.4 mobile landscape fix) */
   function scaleStage() {
-    const isNarrow = window.innerWidth < 768;
-    const padX = isNarrow ? 6 : 24;
-    const padY = isNarrow ? 12 : 24;
-    const availW = window.innerWidth - padX;
-    const availH = window.innerHeight - padY;
+    const vp = window.visualViewport;
+    const vw = vp ? vp.width : window.innerWidth;
+    const vh = vp ? vp.height : window.innerHeight;
+    const navBar = document.getElementById("nav-bar");
+    const isShort = vh <= 540;
+    const isNarrow = vw < 768;
+    const padX = (isNarrow || isShort) ? 8 : 24;
+    const topPad = isShort ? 4 : (isNarrow ? 12 : 16);
+    const navH = navBar ? navBar.getBoundingClientRect().height : 48;
+    const navBottom = isShort ? 6 : 14;
+    const bottomReserve = navH + navBottom + (isShort ? 4 : 10);
+    const availW = Math.max(100, vw - padX);
+    const availH = Math.max(100, vh - topPad - bottomReserve);
     const s = Math.min(availW / 1280, availH / 720);
-    stage.style.transform = `scale(${s})`;
+    const offsetY = (bottomReserve - topPad) / 2;
+    stage.style.transform = `translateY(${-offsetY}px) scale(${s})`;
   }
   window.addEventListener("resize", scaleStage);
-  window.addEventListener("orientationchange", () => setTimeout(scaleStage, 120));
+  window.addEventListener("orientationchange", () => setTimeout(scaleStage, 150));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scaleStage);
+    window.visualViewport.addEventListener("scroll", scaleStage);
+  }
   scaleStage();
 
   /* Build Navigation Dots */
@@ -3351,7 +3408,7 @@ html, body {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "2026_시무식_기술연구소_발표자료_v1.3.html";
+      a.download = "2026_시무식_기술연구소_발표자료_v1.4.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
